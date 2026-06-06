@@ -12,22 +12,22 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r setup/requirements.txt
 ```
 
-## 2. Free FRED API key
+## 2. FRED data — no key needed
 
 FRED (Federal Reserve Economic Data) is the St. Louis Fed's free repository of 800,000+ economic
 time series. It's the data backbone of this whole program.
 
-1. Create a free account at <https://fred.stlouisfed.org/>.
-2. Request an API key: <https://fredservices.stlouisfed.org/webservices/registration/api-key-request>
-3. Store it as an environment variable so the notebooks pick it up automatically:
+The notebooks pull FRED series **straight from its public CSV endpoint** with plain pandas — no
+API key, no extra library. (We deliberately avoid `pandas-datareader`, which currently breaks on
+import against pandas 2.x.) Nothing to set up here.
 
-```bash
-export FRED_API_KEY="your_key_here"     # add to ~/.bashrc or ~/.zshrc to persist
-```
-
-> No key? `pandas-datareader` can pull most FRED series without one, but `fredapi` (with a key)
-> is more capable — including *vintage* data (what was known on a given date), which matters for
-> honest backtests later. Get the key.
+> **Optional upgrade:** later modules' backtests benefit from *vintage* data (what was actually
+> known on a given date, before revisions). For that, get a free key and install `fredapi`:
+> 1. Account: <https://fred.stlouisfed.org/>
+> 2. Key: <https://fredservices.stlouisfed.org/webservices/registration/api-key-request>
+> 3. `export FRED_API_KEY="your_key_here"` and `pip install fredapi`
+>
+> You don't need this for M1.
 
 ## 3. Run a notebook
 

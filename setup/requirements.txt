@@ -2,11 +2,16 @@
 pandas>=2.0
 numpy>=1.24
 matplotlib>=3.7
-fredapi>=0.5.1
-pandas-datareader>=0.10
 yfinance>=0.2.40
 statsmodels>=0.14
 jupyterlab>=4.0
+
+# FRED data is pulled from its public CSV endpoint with plain pandas — no key, no extra deps.
+# fredapi is an optional upgrade (needs a free key) for vintage/as-of data used in later backtests.
+# fredapi>=0.5.1
+
+# NOTE: pandas-datareader is intentionally omitted — it breaks on import against pandas 2.x
+#   (TypeError: deprecate_kwarg() missing 'new_arg_name'). The notebooks don't need it.
 
 # Optional, used in later modules
 # quantecon>=0.7   # Python + economics (regime/Markov models)
